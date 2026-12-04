@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="نمایش وضعیت فعلی آب‌وهوا و پیش‌بینی هفت روز آینده شهرها">
+  <meta name="theme-color" content="#fbf5ed">
+
+  <title>هوای شهر من</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <main class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="صفحه اصلی هوای شهر من">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <circle class="brand-sun" cx="17.5" cy="6.5" r="3.1"/>
+            <path
+              class="brand-cloud"
+              d="M7.1 17.2H17a3.7 3.7 0 0 0 .1-7.4 5.2 5.2 0 0 0-9.9 1.5 3 3 0 0 0-.1 5.9Z"
+            />
+            <path
+              class="brand-wind"
+              d="M3 19.8h8.2a1.8 1.8 0 1 0-1.8-1.8"
+            />
+          </svg>
+        </span>
+        <span>هوای شهر من</span>
+      </a>
+
+      <button
+        class="unit-toggle"
+        id="unit-toggle"
+        type="button"
+        aria-label="تغییر واحد دما">
+        <span data-unit="celsius">°C</span>
+        <span class="unit-divider">/</span>
+        <span data-unit="fahrenheit">°F</span>
+      </button>
+    </header>
+
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">پیش‌بینی آب‌وهوا</p>
+      <h1 id="page-title">هوای شهرها را بهتر بشناسید</h1>
+      <p class="intro-text">
+        شهر موردنظر خود را جستجو کنید تا وضعیت فعلی هوا و پیش‌بینی هفت روز آینده را ببینید.
+      </p>
+    </section>
+
+    <section class="search-section" aria-label="جستجوی شهر">
+      <form id="search-form" class="search-form" novalidate>
+        <label class="visually-hidden" for="city-input">نام شهر</label>
+
+        <span class="search-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <circle cx="10.8" cy="10.8" r="6.8"/>
+            <path d="m16 16 5 5"/>
+          </svg>
+        </span>
+
+        <input
+          id="city-input"
+          name="city"
+          type="search"
+          placeholder="مثلاً تهران، تبریز ..."
+          autocomplete="off">
+        <button id="search-button" type="submit">
+          <span class="button-label">جستجو</span>
+          <span class="button-spinner" aria-hidden="true"></span>
+        </button>
+      </form>
+
+      <p id="message" class="message" role="status" aria-live="polite"></p>
+
+      <section id="city-results" class="city-results" aria-label="نتایج جستجوی شهر"></section>
+      <nav id="recent-cities" class="recent-cities" aria-label="شهرهای اخیر"></nav>
+    </section>
+
+    <section id="weather-section" class="weather-section" aria-live="polite" hidden>
+      <header class="section-heading">
+        <section>
+          <p class="eyebrow">گزارش آب‌وهوا</p>
+          <h2>وضعیت فعلی هوا</h2>
+        </section>
+
+        <p id="data-source" class="data-source"></p>
+      </header>
+
+      <article id="current-card" class="current-card day-card">
+        <header class="current-topline">
+          <section>
+            <p class="card-label">آب‌وهوای فعلی</p>
+            <h3 id="location-name">—</h3>
+            <p id="current-date" class="current-date">—</p>
+          </section>
+
+          <figure
+            id="current-icon"
+            class="current-icon"
+            aria-hidden="true"></figure>
+        </header>
+
+        <section class="current-main">
+          <p class="temperature-wrap">
+            <strong id="current-temperature" class="current-temperature">—</strong>
+            <span id="temperature-unit" class="temperature-unit">°C</span>
+          </p>
+
+          <section class="current-description">
+            <p id="weather-description" class="weather-description">—</p>
+            <p class="feels-like">
+              احساس می‌شود:
+              <strong id="feels-like">—</strong>
+            </p>
+          </section>
+        </section>
+
+        <dl class="current-details">
+          <div class="detail-item">
+            <dt>
+              <span class="detail-icon" aria-hidden="true">💧</span>
+              رطوبت
+            </dt>
+            <dd id="humidity">—</dd>
+          </div>
+
+          <div class="detail-item">
+            <dt>
+              <span class="detail-icon" aria-hidden="true">🌬️</span>
+              سرعت باد
+            </dt>
+            <dd id="wind-speed">—</dd>
+          </div>
+        </dl>
+      </article>
+
+      <section class="forecast-section" aria-labelledby="forecast-title">
+        <header class="forecast-heading">
+          <section>
+            <p class="eyebrow">برای روزهای پیش رو</p>
+            <h2 id="forecast-title">پیش‌بینی هفت روز آینده</h2>
+          </section>
+
+          <p class="forecast-caption">امروز تا ۶ روز بعد</p>
+        </header>
+
+        <ol id="forecast-list" class="forecast-list"></ol>
+      </section>
+    </section>
+
+    <footer class="footer">
+      <p class="attribution">
+        اطلاعات آب‌وهوا از سرویس
+        <a
+          href="https://open-meteo.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >Open-Meteo</a>
+        دریافت می‌شود.
+      </p>
+    </footer>
+  </main>
+</body>
+</html>
