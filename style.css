@@ -817,3 +817,225 @@ h1,h2,h3,p {
     color: var(--color-primary);
     text-decoration: underline;
 }
+
+/* Adjusts the layout for tablet screens */
+@media (min-width: 600px) {
+    .page-shell {
+        width: min(100% - 40px, var(--page-max-width));
+    }
+
+    .topbar {
+        min-height: 82px;
+        margin-top: 22px;
+        padding: 14px 20px;
+    }
+
+    .brand {
+        font-size: 1.05rem;
+    }
+
+    .intro {
+        padding: 50px 0 30px;
+    }
+
+    .intro-text {
+        font-size: 0.96rem;
+    }
+
+    .search-form {
+        gap: 12px;
+        padding: 8px;
+    }
+
+    .search-form button {
+        min-width: 112px;
+        padding: 12px 20px;
+    }
+
+    .search-form input {
+        font-size: 0.96rem;
+    }
+
+    .weather-section {
+        margin-top: 55px;
+    }
+
+    .current-card {
+        padding: clamp(25px, 4vw, 38px);
+        border-radius: 27px;
+    }
+
+    .current-topline h3 {
+        font-size: 1.5rem;
+    }
+
+    .current-icon {
+        flex-basis: 88px;
+        width: 88px;
+        height: 88px;
+        font-size: 4.4rem;
+    }
+
+    .current-main {
+        gap: 25px;
+        margin: 28px 0;
+    }
+
+    .current-temperature {
+        font-size: clamp(4.5rem, 10vw, 6.4rem);
+    }
+
+    .temperature-unit {
+        font-size: 1.5rem;
+    }
+
+    .weather-description {
+        font-size: 1.1rem;
+    }
+
+    .current-details {
+        display: flex;
+        gap: 12px;
+    }
+
+    .detail-item {
+        gap: 9px;
+        padding: 12px 15px;
+    }
+
+    .detail-item dt {
+        font-size: 0.8rem;
+    }
+
+    .detail-item dd {
+        font-size: 0.88rem;
+    }
+
+    .forecast-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .footer {
+        padding-top: 55px;
+    }
+}
+
+/* Changes the forecast layout on medium screens */
+@media (min-width: 760px) {
+    .forecast-list {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+/* Displays all forecast cards in one row */
+@media (min-width: 1050px) {
+    .forecast-list {
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .forecast-card {
+        display: block;
+        padding: 17px 9px 15px;
+        text-align: center;
+    }
+
+    .forecast-icon {
+        width: 50px;
+        height: 50px;
+        margin: 12px auto;
+        font-size: 2.3rem;
+    }
+
+    .forecast-description {
+        min-height: 22px;
+        font-size: 0.7rem;
+    }
+
+    .forecast-temperatures {
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .rain-chance {
+        justify-content: center;
+        margin-top: 12px;
+    }
+}
+
+/* Adjusts spacing on small screens */
+@media (max-width: 380px) {
+    .page-shell {
+        width: min(100% - 20px, var(--page-max-width));
+    }
+
+    .topbar {
+        gap: 8px;
+        padding: 10px;
+    }
+
+    .brand {
+        gap: 7px;
+        font-size: 0.9rem;
+    }
+
+    .brand-icon {
+        width: 36px;
+        height: 36px;
+    }
+
+    .unit-toggle {
+        min-width: 88px;
+        gap: 2px;
+        padding: 4px;
+    }
+
+    .unit-toggle span[data-unit] {
+        min-width: 30px;
+    }
+
+    .current-card {
+        padding: 20px 14px;
+    }
+
+    .current-main {
+        gap: 10px;
+    }
+
+    .current-temperature {
+        font-size: 3.7rem;
+    }
+
+    .current-icon {
+        flex-basis: 62px;
+        width: 62px;
+        height: 62px;
+        font-size: 3.2rem;
+    }
+
+    .detail-item {
+        gap: 5px;
+        padding: 9px 7px;
+    }
+
+    .detail-item dt {
+        gap: 4px;
+        font-size: 0.7rem;
+    }
+
+    .detail-item dd {
+        font-size: 0.75rem;
+    }
+}
+
+/* Reduces animations when requested */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
